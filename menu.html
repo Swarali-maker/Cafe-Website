@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Your Cafe Name</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600&display=swap');
+    body {
+      background-image: url('./images/menu_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    .navbar {
+            background-color: #fff7f1 !important; /* override Bootstrap bg-light */
+            border-bottom: 1px solid #e6d9cf;
+            padding: 0 30px;
+            height: 90px; /* fixed height — matches logo */
+            display: flex;
+            }
+            .navbar-brand img{
+            height: 80px;
+            margin-right: 25px;
+            margin-top: 0;
+            width: auto;
+            transition: none !important;
+            pointer-events: none;
+            }
+            .navbar-brand:hover {
+            background: none !important;
+            opacity: 1 !important;
+            }
+            .navbar-nav .nav-link {
+            color: #222 !important;
+            font-weight: 500;
+            font-size: 18px;
+            margin-right: 25px;
+            line-height: 80px;
+            position: relative;
+            transition: color 0.3s ease;
+            }
+            .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 20px;
+            height: 2px;
+            width: 0%;
+            background-color: #f28c38; /* warm orange accent from your logo */
+            transition: width 0.3s ease;
+            }
+            .navbar-nav .nav-link:hover {
+            color: #f28c38 !important;
+            }
+            .navbar-nav .nav-link:hover::after {
+            width: 100%;
+            }
+            .navbar-nav .nav-link.active {
+            color: #f28c38 !important;
+            }
+    .category-list {
+      position: sticky;
+      top: 80px; /* below navbar */
+      padding: 1rem;
+      background: rgba(255,255,255,0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    /* Categories title */
+    .category-list h5 {
+      margin-bottom: 0.75rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #333;
+      text-align: center;
+    }
+
+    /* Make list look like simple menu */
+    .category-list .list-group {
+      border: none;
+      background: transparent;
+    }
+
+    .category-list .list-group-item {
+      border: none;
+      padding: 8px 10px;
+      background: transparent;
+    }
+
+    .category-list .list-group-item a {
+      display: block;
+      color: #444;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .category-list .list-group-item a:hover {
+      background-color: rgba(242,140,56,0.08);
+      color: #f28c38;
+      transform: translateX(4px);
+    }
+
+    /* Active section highlight */
+    .category-list .list-group-item.active,
+    .category-list .list-group-item.active a {
+      background-color: rgba(242,140,56,0.12) !important;
+      color: #f28c38 !important;
+      box-shadow: inset 0 0 0 1px rgba(242,140,56,0.06);
+    }
+
+    /* Responsive tweak: remove sticky on very small screens */
+    @media (max-width: 767px) {
+      .category-list { position: relative; top: auto; margin-bottom: 1rem; }
+    }
+    .menu-card img {
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .menu-section {
+      scroll-margin-top: 100px; /* prevents header overlap */
+      text-align: left; /* left aligned  the boxed heading horizontally */
+    }
+
+    /* Section heading boxed style (stronger shadows + new font) */
+    .menu-section h3 {
+      display: inline-block;
+      background: #ffffff;
+      color: #222222;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25); /* stronger box shadow */
+      margin-bottom: 18px; /* space below the box */
+      text-align: center; /* center text inside the box */
+      text-shadow: 2px 6px 14px rgba(0,0,0,0.28); /* more visible text shadow */
+      font-family: 'Playfair Display', serif; /* elegant display font */
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* Remove bootstrap bottom border for these boxed headings */
+    .menu-section h3.border-bottom {
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
+    }
+    .cart {
+      position: sticky;
+      top: 80px;
+      background-color: #ffffff;
+      border: 1px solid #e6e6e6;
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .cart-item {
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cart-remove {
+      color: red;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .cart-remove:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🧭 Navbar (copy from homepage) -->
+  <header>
+    <nav class="navbar navbar-expand-sm bg-light">
+        <div class="container-fluid">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="navbar-brand" href="#"><img src="D:\Swarali\Seed Infotech\Responsive web design\Cafe website\images\logo.png"></a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="homepage.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="menu.html">Menu</a>
+                </li>
+              <li class="nav-item">
+                  <a class="nav-link" href="feedback.html">Feedback</a>
+              </li>
+              </ul>
+        </div>
+    </nav>
+</header>
+
+  <!-- 🧩 Main Content -->
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <!-- Left Sidebar: Categories -->
+      <div class="col-md-2 d-none d-md-block">
+        <div class="category-list">
+          <h5 class="mb-3">Categories</h5>
+          <ul class="list-group">
+            <li class="list-group-item"><a href="#coffee" class="text-decoration-none">Coffee</a></li>
+            <li class="list-group-item"><a href="#tea" class="text-decoration-none">Tea</a></li>
+            <li class="list-group-item"><a href="#pastries" class="text-decoration-none">Pastries</a></li>
+            <li class="list-group-item"><a href="#sandwiches" class="text-decoration-none">Sandwiches</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Middle: Menu Cards -->
+      <div class="col-md-7">
+        <!-- Coffee Section -->
+        <section id="coffee" class="menu-section mb-5">
+          <h3 class="mb-3 border-bottom pb-2">Coffee</h3>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card menu-card shadow-sm">
+                <img src=".\images\espresso.jpg" class="card-img-top" alt="Espresso">
+                <div class="card-body">
+                  <h5 class="card-title">Espresso</h5>
+                  <p class="card-text">Rich and bold espresso shot.</p>
+                  <p class="fw-bold">₹120</p>
+                  <button class="btn btn-outline-dark btn-sm add-to-cart-btn" data-item-name="Espresso" data-item-price="120" data-bs-toggle="modal" data-bs-target="#quantityModal">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card menu-card shadow-sm">
+                <img src=".\images\latte.png" class="card-img-top" alt="Iced Latte">
+                <div class="card-body">
+                  <h5 class="card-title">Iced Latte</h5>
+                  <p class="card-text">Smooth espresso blended with chilled milk and ice</p>
+                  <p class="fw-bold">₹150</p>
+                  <button class="btn btn-outline-dark btn-sm add-to-cart-btn" data-item-name="Iced Latte" data-item-price="150" data-bs-toggle="modal" data-bs-target="#quantityModal">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tea Section -->
+        <section id="tea" class="menu-section mb-5">
+          <h3 class="mb-3 border-bottom pb-2">Tea</h3>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card menu-card shadow-sm">
+                <img src=".\images\green_tea.png" class="card-img-top" alt="Green Tea">
+                <div class="card-body">
+                  <h5 class="card-title">Green Tea</h5>
+                  <p class="card-text">Fresh and calming.</p>
+                  <p class="fw-bold">₹90</p>
+                  <button class="btn btn-outline-dark btn-sm add-to-cart-btn" data-item-name="Green Tea" data-item-price="90" data-bs-toggle="modal" data-bs-target="#quantityModal">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pastries Section -->
+        <section id="pastries" class="menu-section mb-5">
+          <h3 class="mb-3 border-bottom pb-2">Pastries</h3>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card menu-card shadow-sm">
+                <img src=".\images\croissant.png" class="card-img-top" alt="Croissant">
+                <div class="card-body">
+                  <h5 class="card-title">Croissant</h5>
+                  <p class="card-text">Buttery and flaky French pastry.</p>
+                  <p class="fw-bold">₹80</p>
+                  <button class="btn btn-outline-dark btn-sm add-to-cart-btn" data-item-name="Croissant" data-item-price="80" data-bs-toggle="modal" data-bs-target="#quantityModal">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sandwiches Section -->
+        <section id="sandwiches" class="menu-section mb-5">
+          <h3 class="mb-3 border-bottom pb-2">Sandwiches</h3>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card menu-card shadow-sm">
+                <img src=".\images\club_sandwich.png" class="card-img-top" alt="Club Sandwich">
+                <div class="card-body">
+                  <h5 class="card-title">Club Sandwich</h5>
+                  <p class="card-text">Layered sandwich with veggies and cheese.</p>
+                  <p class="fw-bold">₹160</p>
+                  <button class="btn btn-outline-dark btn-sm add-to-cart-btn" data-item-name="Club Sandwich" data-item-price="160" data-bs-toggle="modal" data-bs-target="#quantityModal">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar: Cart -->
+      <div class="col-md-3">
+        <div class="cart shadow-sm">
+          <h5>Your Cart</h5>
+          <div id="cart-items">
+            <p class="text-muted">Your cart is empty</p>
+          </div>
+          <div class="mt-3">
+            <strong>Total: ₹<span id="cart-total">0</span></strong>
+          </div>
+          <button id="checkout-btn" class="btn btn-dark w-100 mt-3" disabled>Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quantity Modal -->
+  <div class="modal fade" id="quantityModal" tabindex="-1" aria-labelledby="quantityModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="quantityModalLabel">Select Quantity</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong id="modal-item-name"></strong> - ₹<span id="modal-item-price"></span></p>
+          <label for="quantity-input" class="form-label">Quantity:</label>
+          <input type="number" id="quantity-input" class="form-control" value="1" min="1" max="50">
+          <p class="text-muted mt-2">Item Total: ₹<span id="item-total">0</span></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-dark" id="confirm-add-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let cart = [];
+    let currentItem = {};
+
+    // Handle Add to Cart button click
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        currentItem = {
+          name: this.dataset.itemName,
+          price: parseInt(this.dataset.itemPrice)
+        };
+        document.getElementById('modal-item-name').textContent = currentItem.name;
+        document.getElementById('modal-item-price').textContent = currentItem.price;
+        document.getElementById('quantity-input').value = 1;
+        updateItemTotal();
+      });
+    });
+
+    // Update item total when quantity changes
+    document.getElementById('quantity-input').addEventListener('change', updateItemTotal);
+    document.getElementById('quantity-input').addEventListener('input', updateItemTotal);
+
+    function updateItemTotal() {
+      const quantity = parseInt(document.getElementById('quantity-input').value) || 1;
+      const total = currentItem.price * quantity;
+      document.getElementById('item-total').textContent = total;
+    }
+
+    // Confirm add to cart
+    document.getElementById('confirm-add-btn').addEventListener('click', function() {
+      const quantity = parseInt(document.getElementById('quantity-input').value) || 1;
+      addToCart(currentItem.name, currentItem.price, quantity);
+      
+      // Close modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('quantityModal'));
+      modal.hide();
+    });
+
+    function addToCart(name, price, quantity) {
+      // Check if item already in cart
+      const existingItem = cart.find(item => item.name === name);
+      
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ name, price, quantity });
+      }
+      
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItemsDiv = document.getElementById('cart-items');
+      const cartTotalSpan = document.getElementById('cart-total');
+      
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p class="text-muted">Your cart is empty</p>';
+        cartTotalSpan.textContent = '0';
+        document.getElementById('checkout-btn').setAttribute('disabled', 'true');
+        return;
+      }
+      
+      let html = '';
+      let total = 0;
+      
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        html += `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br>
+              <small>₹${item.price} x ${item.quantity} = ₹${itemTotal}</small>
+            </div>
+           romCart(${index})">Remove</span>
+          </div>
+        `;
+
+        // Enable checkout button
+        //Check this there might be issue
+        if (cart.length > 0) {
+          document.getElementById('checkout-btn').removeAttribute('disabled');
+        }
+      });
+      
+      cartItemsDiv.innerHTML = html;
+      cartTotalSpan.textContent = total;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    // Checkout button click - redirect when cart has items
+    document.getElementById('checkout-btn').addEventListener('click', function() {
+      if (cart.length > 0) {
+        // Optionally store cart in sessionStorage for checkout page use
+        try {
+          sessionStorage.setItem('cart', JSON.stringify(cart));
+        } catch (e) {
+          // ignore storage errors
+        }
+        window.location.href = 'checkout.html';
+      }
+    });
+  </script>
+</body>
+</html>

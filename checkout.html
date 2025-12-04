@@ -1,0 +1,193 @@
+<html>
+    <head>
+        <title>Checkout</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+            body {
+                background-image: url('./images/logo3.png');
+                padding: 20px;
+            }
+            .checkout-container {
+                max-width: 600px;
+                margin: auto;
+                background: white;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                border-left: 4px solid #f28c38;
+            }
+            .checkout-container h2 {
+                margin-bottom: 20px;
+            }
+            .checkout-container p {
+                font-size: 18px;
+            }
+            /* Bill section styling */
+            #bill {
+                padding-right: 10px;
+                display: flex;
+                align-items: flex-start;
+            }
+            #bill > div {
+                width: 100%;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                padding: 15px;
+                border-left: 4px solid #f28c38;
+            }
+            #bill h5 {
+                color: #333;
+                font-weight: 700;
+                margin-bottom: 12px;
+                font-size: 1.1rem;
+            }
+            #bill li {
+                color: #555;
+                font-size: 0.95rem;
+            }
+            #bill hr {
+                margin: 10px 0;
+                border-color: #e6e6e6;
+            }
+            #bill p {
+                color: #333;
+                font-size: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <header class="py-3 mb-4" style="background-color: #f7e1d0; text-align: center; display: flex; align-items: center; justify-content: space-between; padding-left: 20px; padding-right: 20px;">
+            <a href="menu.html" class="btn btn-dark btn-sm">← Back to Menu</a>
+            <div class="flex-grow-1 text-center">
+                <img src="./images/logo.png" alt="Cafe Logo" height="70" style="object-fit: contain;">
+            </div>
+            <div style="width: 120px;"></div>
+        </header>
+        <div class="container-fluid mt-4">
+            <div class="row justify-content-center align-items-start">
+                <div id="bill" class="col-md-5">
+                    <!-- Placeholder for alignment -->
+                     <p>Bill</p>
+                </div>
+                <div class="col-md-8 checkout-container">
+                    <form id="checkout-form">
+                        <h2 class="text-center">Checkout</h2>
+                        <label for="customerName">Name:</label><input type="text" id="customerName" name="customerName" class="form-control mb-3" placeholder="Enter your name" required><br>
+                        <label for="customerPhone">Phone:</label><input type="tel" id="customerPhone" name="customerPhone" class="form-control mb-3" placeholder="Enter your phone number"><br>
+                        <label for="customerTable">Table Number:</label><input type="number" id="customerTable" name="customerTable" class="form-control mb-3" placeholder="Enter your table number"><br>
+                        <label for="customerPaymentMethod">Payment Method:</label><select id="customerPaymentMethod" name="customerPaymentMethod" class="form-select mb-3">
+                            <option value="cash">Cash</option>
+                            <option value="card">Card</option>
+                            <option value="upi">UPI</option></select><br>
+                        <div class="text-center">
+                            <button type="button" class="btn btn-primary" onclick="validateForm()">Place Order</button>
+                </div>  
+        </div>
+        </div>
+
+        <div class="modal fade" id="ConfirmModal" tabindex="-1" aria-labelledby="ConfirmModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h1 class="modal-title fs-5" id="ConfirmModalLabel">Confirm Order</h1>
+                </div>
+                <div class="modal-body">
+                  Are you sure you want to place the order?</div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                  <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="getconfirmation()">Yes</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // On page load, read cart from sessionStorage (set on menu.html) and render bill
+            document.addEventListener('DOMContentLoaded', function() {
+                const raw = sessionStorage.getItem('cart');
+                const billDiv = document.getElementById('bill');
+                if (!raw) {
+                    billDiv.innerHTML = '<div class="p-3 bg-white rounded shadow-sm"><p class="text-muted mb-0">No items in cart</p></div>';
+                    return;
+                }
+                try {
+                    const cart = JSON.parse(raw);
+                    if (!Array.isArray(cart) || cart.length === 0) {
+                        billDiv.innerHTML = '<div class="p-3 bg-white rounded shadow-sm"><p class="text-muted mb-0">No items in cart</p></div>';
+                        return;
+                    }
+
+                    let html = '<div class="p-3 bg-white rounded shadow-sm">';
+                    html += '<h5 class="mb-3">Bill</h5>';
+                    html += '<ul class="list-unstyled mb-2">';
+                    let total = 0;
+                    cart.forEach(item => {
+                        const itemTotal = (item.price || 0) * (item.quantity || 0);
+                        total += itemTotal;
+                        html += `<li class="mb-2"><strong>${item.name}</strong><br><small>₹${item.price} x ${item.quantity} = ₹${itemTotal}</small></li>`;
+                    });
+                    html += '</ul>';
+                    html += `<hr><p class="mb-0"><strong>Total: ₹${total}</strong></p>`;
+                    html += '</div>';
+
+                    billDiv.innerHTML = html;
+                } catch (e) {
+                    billDiv.innerHTML = '<div class="p-3 bg-white rounded shadow-sm"><p class="text-danger mb-0">Error reading cart</p></div>';
+                }
+            });
+
+            function validateForm(){
+                var name = document.getElementById("customerName").value;
+                var phone = document.getElementById("customerPhone").value;
+                var table = document.getElementById("customerTable").value;
+                
+                name = name.trim();
+                if(name === ""){
+                    alert("Name field cannot be empty.");
+                    return false;
+                }
+
+                // Validate name: only letters and spaces
+                var nameRegex = /^[A-Za-z\s]+$/;
+                if(!nameRegex.test(name)){
+                    alert("Name must contain only letters and spaces (no numbers or symbols).");
+                    return false;
+                }
+
+                // Check if at least one of phone or table is provided
+                if(phone === "" && table === ""){
+                    alert("Please provide at least a phone number or table number.");
+                    return false;
+                }
+
+                // Validate phone if provided
+                if(phone !== ""){
+                    var phoneRegex = /^[0-9]{10}$/;
+                    if(!phoneRegex.test(phone)){
+                        alert("Phone number must be exactly 10 digits.");
+                        return false;
+                    }
+                }
+
+                // Validate table if provided
+                if(table !== ""){
+                    var tableNum = parseInt(table);
+                    if(isNaN(tableNum) || tableNum < 1 || tableNum > 20){
+                        alert("Table number must be a number between 1 and 20.");
+                        return false;
+                    }
+                }
+
+                // If all validations pass, show confirmation modal
+                var confirmModal = new bootstrap.Modal(document.getElementById('ConfirmModal'));
+                confirmModal.show();
+            }
+            function getconfirmation(){
+                alert("Your order has been placed successfully!");
+                // redirect to home page
+                window.location.href = "feedback.html";
+            }
+        </script>
+    </body>
+</html>
